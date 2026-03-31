@@ -1,0 +1,98 @@
+site_name: "Claude Code 学习教程"
+site_description: "Claude Code 架构学习教程与源码导读"
+site_url: "https://claudecode.study"
+repo_url: "https://github.com/Koreyoshi01/claude-code-review-bycodex"
+repo_name: "Koreyoshi01/claude-code-review-bycodex"
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: zh
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - scheme: slate
+      primary: blue grey
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+  font:
+    text: Noto Sans SC
+    code: JetBrains Mono
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: "https://github.com/Koreyoshi01/claude-code-review-bycodex"
+      name: 教程源码仓库
+
+nav:
+  - "🏠 首页": index.md
+  - "📚 入门":
+    - "阅读指南": 00-reading-guide.md
+    - "背景知识": 00-background-knowledge.md
+    - "研究方法": 00-method-and-sources.md
+  - "🧭 主线教程":
+    - "01 启动链与运行入口": 01-startup-and-entry.md
+    - "02 QueryEngine 与核心主循环": 02-query-engine-and-core-loop.md
+    - "03 工具体系、执行与权限": 03-tool-permission-execution.md
+    - "04 状态、上下文、记忆与会话": 04-state-context-memory-session.md
+    - "05 多代理、Coordinator 与 Agent 资产": 05-agent-coordinator-and-custom-agents.md
+    - "06 插件、Hooks、MCP 与 Bridge/Remote": 06-plugin-hook-mcp-bridge.md
+  - "🔎 对比总结":
+    - "07 与现有分析的对比": 07-reference-comparison.md
+  - "🚀 部署":
+    - "部署说明": DEPLOYMENT.md
